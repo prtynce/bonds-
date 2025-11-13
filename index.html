@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bonds 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(270deg, #ffc8dd, #bde0fe, #cdb4db, #ffafcc, #a2d2ff);
+  background-size: 1000% 1000%;
+  animation: gradientShift 18s ease infinite;
+  overflow-x: hidden;
+  color: #222;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* --- Background gradient animation --- */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 100%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 0%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- Floating gradient waves --- */
+.bg-wave {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), transparent 70%);
+  animation: waveMove 20s infinite alternate ease-in-out;
+  z-index: -2;
+  mix-blend-mode: overlay;
+}
+
+@keyframes waveMove {
+  0% { transform: translate(0,0) rotate(0deg); }
+  100% { transform: translate(-20%, -10%) rotate(360deg); }
+}
+
+/* --- Floating sparkles --- */
+.sparkle {
+  position: absolute;
+  color: #fff;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ffafcc;
+  animation: sparkleFloat 5s infinite ease-in-out;
+  opacity: 0.8;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+@keyframes sparkleFloat {
+  0% { transform: translateY(0) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-20px) scale(1.5); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 0.6; }
+}
+
+/* --- HEADER --- */
+header {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #4b0082;
+  animation: fadeDown 1.8s ease;
+}
+
+header h1 {
+  font-size: 3rem;
+  background: linear-gradient(45deg, #7209b7, #ff006e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glowPulse 3s infinite ease-in-out;
+}
+
+header p {
+  color: #b5179e;
+  font-weight: 600;
+  margin-top: 0.7rem;
+  opacity: 0;
+  animation: fadeUp 1.8s ease forwards;
+  animation-delay: 1s;
+}
+
+/* --- Gallery Section --- */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.photo-card {
+  background: rgba(255,255,255,0.9);
+  border-radius: 25px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  width: 280px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.6s ease;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  animation: popIn 1.2s ease forwards;
+  opacity: 0;
+}
+
+.photo-card:nth-child(1) { animation-delay: 1s; }
+.photo-card:nth-child(2) { animation-delay: 1.4s; }
+.photo-card:nth-child(3) { animation-delay: 1.8s; }
+
+.photo-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,192,203,0.4), transparent 70%);
+  transform: rotate(45deg);
+  transition: opacity 0.4s;
+  opacity: 0;
+}
+
+.photo-card:hover::before {
+  opacity: 1;
+}
+
+.photo-card:hover {
+  transform: scale(1.08) rotateY(8deg);
+  box-shadow: 0 10px 35px rgba(255,182,193,0.5);
+}
+
+.photo-card img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 0 25px rgba(255, 182, 193, 0.7);
+  margin-bottom: 1rem;
+  transition: transform 0.6s ease;
+}
+
+.photo-card:hover img {
+  transform: rotate(6deg) scale(1.1);
+}
+
+/* --- Button --- */
+button {
+  background: linear-gradient(45deg, #ff5dac, #8338ec);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 0 20px rgba(255, 182, 193, 0.5);
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 2;
+}
+
+button:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 35px rgba(255, 192, 203, 0.8);
+}
+
+/* --- Message Box --- */
+.message-box {
+  background: #fff0f6;
+  border-radius: 20px;
+  padding: 1rem 1.5rem;
+  margin-top: 1rem;
+  color: #7209b7;
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.message-box.show {
+  opacity: 1;
+  transform: translateY(0);
+  animation: fadePop 0.7s ease;
+}
+
+/* --- Footer --- */
+footer {
+  background: linear-gradient(45deg, #8338ec, #ff006e);
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+  width: 100%;
+  margin-top: 4rem;
+  font-size: 1rem;
+  letter-spacing: 0.8px;
+  animation: fadeUp 2s ease forwards;
+  animation-delay: 2.8s;
+  box-shadow: 0 -5px 15px rgba(0,0,0,0.3);
+}
+
+/* --- Floating Hearts --- */
+.heart {
+  position: absolute;
+  color: #ffb3c1;
+  animation: float 6s ease-in infinite;
+  font-size: 22px;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+}
+
+/* --- Animations --- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadePop {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 15px #ffb6c1, 0 0 30px #ffafcc; }
+  50% { text-shadow: 0 0 35px #ff006e, 0 0 70px #c77dff; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-wave"></div>
+
+<header>
+  <h1>hello iskolar ng bayan! 💜</h1>
+  <p>little messages from me of course HAHA</p>
+</header>
+
+<div class="gallery">
+  <div class="photo-card">
+    <img src="447697274_867789215181147_2567544229399848438_n.jpg" alt="1">
+    <button onclick="showMessage(1)">💖 Open Message</button>
+    <div id="message1" class="message-box"></div>
+  </div>
+
+  <div class="photo-card">
+    <img src="582076930_844190154634999_8170589786513562482_n.jpg" alt="2">
+    <button onclick="showMessage(2)">🌸 Open Message</button>
+    <div id="message2" class="message-box"></div>
+  </div>
+
+  <div class="photo-card">
+    <img src="582299942_1526203948704181_2874504276347123485_n.jpg" alt="3">
+    <button onclick="showMessage(3)">💌 Open Message</button>
+    <div id="message3" class="message-box"></div>
+  </div>
+</div>
+
+<footer>
+  <p>if(error) try_love(); // Dana 💜</p>
+</footer>
+
+<script>
+const messages = {
+  1: "CWTS days 😭 HAHA pang 'admiring you from afar' ang vibe nun. I swear, hindi ko alam kung close na ba tayo or ako lang yung feeling close HAHA. Grabe, tagal na rin pala nun 😭💗",
+  2: "Engineer Franco 🏗️ HAHA pwede bang magpagawa ng bahay kubo sa'yo soon? 😆 proud of U bonds, palagi 💜",
+  3: "Para bang bagay tayo~ charot! 😝 But seriously, thanks for being u. Stay matalino pooo xoxo 💫"
+};
+
+function showMessage(num) {
+  const box = document.getElementById(`message${num}`);
+  box.textContent = messages[num];
+  box.classList.add("show");
+}
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+setInterval(createHeart, 400);
+
+// Sparkles
+function createSparkle() {
+  const sparkle = document.createElement("div");
+  sparkle.classList.add("sparkle");
+  sparkle.innerHTML = "✨";
+  sparkle.style.left = Math.random() * 100 + "vw";
+  sparkle.style.top = Math.random() * 100 + "vh";
+  sparkle.style.animationDuration = (2 + Math.random() * 3) + "s";
+  document.body.appendChild(sparkle);
+  setTimeout(() => sparkle.remove(), 5000);
+}
+setInterval(createSparkle, 800);
+</script>
+
+</body>
+</html>
